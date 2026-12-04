@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
 import { X, Send, Check, Lock, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useState, useRef, useEffect } from "react";
@@ -20,18 +19,11 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
   
   const otpInputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
-  // Reset state when modal closes
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (!isOpen) {
-      setTimeout(() => {
-        setStep("form");
-        setFormData({ name: "", email: "", message: "" });
-        setOtp(["", "", "", ""]);
-        setOtpData(null);
-        setError("");
-        setIsSubmitting(false);
-      }, 300);
-    }
+    const element = dialog.current;
+    if (isOpen && element && !element.open) element.showModal();
+    return () => element?.close();
   }, [isOpen]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -57,8 +49,8 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
 
       setOtpData({ hash: data.hash, expiry: data.expiry });
       setStep("otp");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -102,8 +94,8 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
       if (!res.ok) throw new Error(data.error || "Verification failed");
 
       setStep("success");
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -129,27 +121,12 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
   };
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60]"
-          />
-
-          {/* Modal */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-            className="fixed inset-0 m-auto z-[70] w-full max-w-lg h-fit bg-[#111] border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
-          >
+    <dialog ref={dialog} className="contact-dialog" aria-label="Contact Ritik Raj"
+      onCancel={e => { e.preventDefault(); onClose(); }}
+      onClick={e => { if (e.target === dialog.current) onClose(); }}>
             <div className="p-8 md:p-12 relative">
               <button
+                aria-label="Close contact form"
                 onClick={onClose}
                 className="absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
               >
@@ -159,16 +136,16 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
               {step === "form" && (
                 <div className="space-y-6">
                   <div>
-                    <h2 className="text-3xl font-heading font-bold uppercase mb-2">Let's Connect</h2>
+                    <h2 className="text-3xl font-heading font-bold uppercase mb-2">Let’s connect</h2>
                     <p className="text-white/60 text-sm">Tell me about your project or just say hello.</p>
                   </div>
 
                   <form onSubmit={handleSendOTP} className="space-y-4">
                     <div>
-                      <label className="block text-xs uppercase tracking-wider text-white/40 mb-2">Name</label>
+                      <label htmlFor="contact-name" className="block text-xs uppercase tracking-wider text-white/60 mb-2">Name</label>
                       <input
                         required
-                        name="name"
+                        id="contact-name" name="name"
                         value={formData.name}
                         onChange={handleInputChange}
                         type="text"
@@ -177,10 +154,10 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-wider text-white/40 mb-2">Email</label>
+                      <label htmlFor="contact-email" className="block text-xs uppercase tracking-wider text-white/60 mb-2">Email</label>
                       <input
                         required
-                        name="email"
+                        id="contact-email" name="email"
                         value={formData.email}
                         onChange={handleInputChange}
                         type="email"
@@ -189,10 +166,10 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-wider text-white/40 mb-2">Message</label>
+                      <label htmlFor="contact-message" className="block text-xs uppercase tracking-wider text-white/60 mb-2">Message</label>
                       <textarea
                         required
-                        name="message"
+                        id="contact-message" name="message"
                         value={formData.message}
                         onChange={handleInputChange}
                         rows={4}
@@ -201,7 +178,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                       />
                     </div>
 
-                    {error && <p className="text-red-500 text-sm">{error}</p>}
+                    {error && <p role="alert" className="text-red-500 text-sm">{error}</p>}
 
                     <Button
                       type="submit"
@@ -226,7 +203,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                     </button>
                     <h2 className="text-2xl font-heading font-bold uppercase mb-2">Verify Email</h2>
                     <p className="text-white/60 text-sm">
-                      We've sent a 4-digit code to <span className="text-accent">{formData.email}</span>
+                      We’ve sent a 4-digit code to <span className="text-accent">{formData.email}</span>
                     </p>
                   </div>
 
@@ -235,6 +212,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                       {otp.map((digit, index) => (
                         <input
                           key={index}
+                          aria-label={`Verification digit ${index + 1}`} inputMode="numeric"
                           ref={(el) => { otpInputRefs.current[index] = el }}
                           type="text"
                           maxLength={1}
@@ -246,7 +224,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                       ))}
                     </div>
 
-                    {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+                    {error && <p role="alert" className="text-red-500 text-sm text-center">{error}</p>}
 
                     <Button
                       type="submit"
@@ -282,7 +260,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   <div>
                     <h3 className="text-2xl font-bold mb-2">Message Sent!</h3>
                     <p className="text-white/60 max-w-xs mx-auto">
-                      Thanks for reaching out, {formData.name}. I'll get back to you shortly.
+                      Thanks for reaching out, {formData.name}. I’ll get back to you shortly.
                     </p>
                   </div>
                   <Button onClick={onClose} variant="outline">
@@ -291,9 +269,6 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 </div>
               )}
             </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
+    </dialog>
   );
 }
