@@ -91,7 +91,7 @@ export function Footer({ onOpenContact }: FooterProps) {
         <div className="mt-20 flex flex-col md:flex-row justify-between items-center text-sm text-white/40 border-t border-white/5 pt-8 font-mono">
            <p className="flex items-center gap-2">
               <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-              STATUS: ONLINE // &copy; {new Date().getFullYear()} RITIK RAJ. ALL RIGHTS RESERVED.
+              STATUS: ONLINE // &copy; 2027 RITIK RAJ. ALL RIGHTS RESERVED.
            </p>
            <div className="flex gap-8 mt-4 md:mt-0">
               <span className="uppercase tracking-widest text-xs opacity-50">Built with Next.js</span>

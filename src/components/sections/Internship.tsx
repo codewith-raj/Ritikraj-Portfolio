@@ -8,13 +8,13 @@ import { useRef } from "react";
 const internships = [
  {
   id: "01",
-  role: "Software Engineer Intern",
-  company: "Bluestock™🔺",
-  period: "Jul 2025 - Aug 2025",
-  location: "Remote (Maharashtra, India)",
+  role: "Web Developer Intern",
+  company: "METNMAT Innovations Pvt. Ltd.",
+  period: "Jun 2026 - Aug 2026",
+  location: "Howrah, West Bengal (Onsite)",
   description:
-    "As an SDE Intern, I actively contribute to the development of scalable and efficient software solutions. My responsibilities include writing clean and maintainable code, debugging and resolving issues, collaborating with senior developers in Agile teams, and participating in code reviews to ensure high-quality deliverables.",
-  skills: ["JavaScript", "React", "Tailwind CSS", "Agile","Python", "Code Review"],
+    "Replaced a legacy Wix website with a custom Next.js, Tailwind CSS, and Payload CMS platform deployed on GCP using Cloud Run, Terraform, Cloud Build, and MongoDB Atlas. Built a self-hosted AI chatbot using Bun, Express, and Groq that embeds through a single script tag. Developed an internal operations dashboard and GeoIP-based currency conversion using live exchange-rate data.",
+  skills: ["Next.js", "Tailwind CSS", "Payload CMS", "GCP", "Terraform", "MongoDB Atlas", "Bun", "Express", "Groq"],
   color: "border-blue-500/50 shadow-[0_0_30px_rgba(59,130,246,0.1)]"
 },
 {

@@ -9,7 +9,7 @@ const roles = [
   "Full Stack Developer",
   "Blockchain Engineer",
   "AI / ML Enthusiast",
-  "SDE Intern @ Bluestock™",
+  "Web Developer Intern @ METNMAT",
   "Open Source Contributor",
 ];
 

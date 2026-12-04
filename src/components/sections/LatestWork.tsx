@@ -1,23 +1,24 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Button } from "@/components/ui/Button";
-import { ArrowUpRight, ArrowRight, Code, Zap, Layers, Smartphone, Rocket, Database, Shield, Globe, Server } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Code, Zap, Layers, Smartphone, Rocket, Database, Shield, Globe, Server, BrainCircuit, ChartNoAxesCombined } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const projects = [
   {
     id: "01",
-    title: "Task Manager API",
-    category: "Backend / Productivity",
+    title: "Vartul",
+    category: "Blockchain",
     type: "Web",
-    description: "A RESTful API for managing tasks with structured endpoints, authentication, and full CRUD operations for efficient task tracking.",
-    tech: ["Node.js", "Express", "MongoDB", "JWT"],
-    image: "/ChatGPT Image Apr 17, 2026, 04_58_34 AM.png",
-    imageStyle: "cover",
-    icon: <Database className="w-4 h-4" />,
-    link: "https://task-manager-api-6omj.onrender.com/api-docs"
+    description: "Decentralized social platform with Proof-of-Stake consensus and token rewards.",
+    tech: ["Blockchain", "Smart Contracts"],
+    image: "/vezzra.svg",
+    imageStyle: "logo",
+    icon: <Layers className="w-4 h-4" />,
+    link: ""
   },
   {
     id: "02",
@@ -33,6 +34,31 @@ const projects = [
   },
   {
     id: "03",
+    title: "JUTSU",
+    category: "AI / Enterprise SaaS",
+    type: "Web",
+    description: "An enterprise memory platform that connects organizational knowledge through semantic search and a knowledge graph. AI agents support cited Q&A, onboarding, handovers, knowledge-risk scoring, decision history, and archival with role-based access and tenant isolation.",
+    tech: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "pgvector", "Neo4j", "GCP"],
+    image: "/projects/jutsu-logo.png",
+    imageStyle: "logo",
+    icon: <BrainCircuit className="w-4 h-4" />,
+    link: "https://jutsu.co.in/",
+    sourceLink: "https://github.com/codewith-raj/JUTSU"
+  },
+  {
+    id: "04",
+    title: "StockVision AI",
+    category: "AI / Forecasting",
+    type: "AI/ML",
+    description: "An AAPL closing-price forecasting study using 60-day input windows and a GRU network. Includes chronological train/validation/test splits, training-only scaling, early stopping, and held-out evaluation against a persistence baseline.",
+    tech: ["Python", "TensorFlow", "Keras", "GRU", "pandas", "scikit-learn", "Jupyter"],
+    image: "/projects/stockvision-banner.png",
+    imageStyle: "banner",
+    icon: <ChartNoAxesCombined className="w-4 h-4" />,
+    link: "https://github.com/codewith-raj/StockVision-AI"
+  },
+  {
+    id: "05",
     title: "Digital Heroes SaaS",
     category: "SaaS / Web Platform",
     type: "Web",
@@ -44,7 +70,19 @@ const projects = [
     link: "https://digital-heroes-rydq.vercel.app/"
   },
   {
-    id: "04",
+    id: "06",
+    title: "Task Manager API",
+    category: "Backend / Productivity",
+    type: "Web",
+    description: "A RESTful API for managing tasks with structured endpoints, authentication, and full CRUD operations for efficient task tracking.",
+    tech: ["Node.js", "Express", "MongoDB", "JWT"],
+    image: "/ChatGPT Image Apr 17, 2026, 04_58_34 AM.png",
+    imageStyle: "cover",
+    icon: <Database className="w-4 h-4" />,
+    link: "https://task-manager-api-6omj.onrender.com/api-docs"
+  },
+  {
+    id: "07",
     title: "School Management API",
     category: "Backend / Education",
     type: "Web",
@@ -55,65 +93,53 @@ const projects = [
     icon: <Server className="w-4 h-4" />,
     link: "https://github.com/codewith-raj/School-management-api"
   },
-  { 
-    id: "05", 
-    title: "NOVA", 
-    category: "AI Assistant", 
-    type: "App", 
+  {
+    id: "08",
+    title: "NOVA",
+    category: "AI Assistant",
+    type: "App",
     description: "Next-gen Virtual Assistant leveraging AI to streamline digital interactions.",
     tech: ["Python", "NLP", "ML"],
-    image: "/Virtual-AI-assistant-1536x806.png", 
+    image: "/Virtual-AI-assistant-1536x806.png",
     icon: <Smartphone className="w-4 h-4" />,
     link: ""
   },
-  { 
-    id: "06", 
-    title: "MUJ-Marketplace", 
-    category: "E-commerce", 
-    type: "Web", 
+  {
+    id: "09",
+    title: "MUJ-Marketplace",
+    category: "E-commerce",
+    type: "Web",
     description: "Campus-focused e-commerce platform for students to buy, sell, and trade securely.",
     tech: ["Node.js", "MongoDB", "Express"],
-    image: "/mqdefault.jpg", 
+    image: "/mqdefault.jpg",
     icon: <Zap className="w-4 h-4" />,
     link: ""
   },
-  { 
-    id: "07", 
-    title: "Spiko", 
-    category: "Extension", 
-    type: "Web", 
+  {
+    id: "10",
+    title: "Spiko",
+    category: "Extension",
+    type: "Web",
     description: "Real-time audio translation browser extension for inclusive online education.",
     tech: ["React", "Chrome Ext", "GCP"],
-    image: "/1631341422849.jpg", 
+    image: "/1631341422849.jpg",
     icon: <Code className="w-4 h-4" />,
     link: ""
   },
-  { 
-    id: "08", 
-    title: "Vartul", 
-    category: "Blockchain", 
-    type: "Web", 
-    description: "Decentralized social platform with Proof-of-Stake consensus and token rewards.",
-    tech: ["Blockchain", "Smart Contracts"],
-    image: "/vezzra.svg", 
-    imageStyle: "logo",
-    icon: <Layers className="w-4 h-4" />,
-    link: ""
-  },
-  { 
-    id: "09", 
-    title: "Khushi Travels", 
-    category: "Travel", 
-    type: "Web", 
+  {
+    id: "11",
+    title: "Khushi Travels",
+    category: "Travel",
+    type: "Web",
     description: "Full-stack cab booking web application for smooth and reliable rides.",
     tech: ["Full Stack", "React", "Node"],
-    image: "/ChatGPT Image Dec 28, 2025, 12_29_12 AM.png", 
+    image: "/ChatGPT Image Dec 28, 2025, 12_29_12 AM.png",
     icon: <Zap className="w-4 h-4" />,
     link: ""
   }
 ];
 
-const categories = ["All", "Web", "App"];
+const categories = ["All", "Web", "App", "AI/ML"];
 
 export function LatestWork() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -255,8 +281,17 @@ export function LatestWork() {
                         </div>
                     </div>
 
-                    <div className={`aspect-[4/3] md:aspect-[16/10] rounded-3xl overflow-hidden relative ${project.image.startsWith('/') ? 'bg-[#0d0d0d]' : project.image} mb-6`}>
+                    <div className={`aspect-[4/3] md:aspect-[16/10] rounded-3xl overflow-hidden relative ${project.imageStyle === 'banner' ? 'bg-[#03091c]' : project.image.startsWith('/') ? 'bg-[#0d0d0d]' : project.image} mb-6`}>
                         {project.image.startsWith('/') && (
+                           project.imageStyle === 'banner' ? (
+                             <Image
+                               src={project.image}
+                               alt="StockVision AI neon bull banner: stock price forecasting with GRU"
+                               fill
+                               sizes="(min-width: 768px) 468px, 85vw"
+                               className="object-contain"
+                             />
+                           ) : (
                            <div className={`absolute inset-0 flex items-center justify-center ${project.imageStyle === 'logo' ? 'p-12' : 'p-4'}`}>
                                <img 
                                   src={project.image} 
@@ -264,10 +299,15 @@ export function LatestWork() {
                                   className={`${project.imageStyle === 'logo' ? 'max-w-[40%] max-h-[50%] w-auto h-auto object-contain drop-shadow-[0_0_30px_rgba(255,255,255,0.1)]' : 'w-full h-full object-cover rounded-2xl shadow-lg border border-white/5'} transition-transform duration-700 group-hover:scale-105`}
                                />
                            </div>
+                           )
                         )}
                         {/* Image Overlay/Glitch Effect */}
-                        <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500" />
-                        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMDAwIi8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xNSkiLz4KPC9zdmc+')] opacity-20 mix-blend-overlay" />
+                        {project.imageStyle !== 'banner' && (
+                          <>
+                            <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500" />
+                            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMDAwIi8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4xNSkiLz4KPC9zdmc+')] opacity-20 mix-blend-overlay" />
+                          </>
+                        )}
                         
                         {/* Reveal Content */}
                         <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-500 flex flex-col gap-3 justify-end">
@@ -292,8 +332,17 @@ export function LatestWork() {
                                 <span className="text-sm font-mono uppercase tracking-wider">{project.category}</span>
                             </div>
                             <h3 className="text-3xl font-heading font-bold uppercase text-white group-hover:text-accent transition-colors duration-300 tracking-tight">
-                                {project.title}
+                                {project.link ? (
+                                  <a href={project.link} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()} className="rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                                    {project.title}
+                                  </a>
+                                ) : project.title}
                             </h3>
+                            {project.sourceLink && (
+                              <a href={project.sourceLink} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()} className="mt-3 inline-flex items-center gap-2 rounded text-sm text-white/60 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+                                <Code className="w-4 h-4" /> Source Code
+                              </a>
+                            )}
                         </div>
                         
                         <div className="relative">
@@ -301,7 +350,7 @@ export function LatestWork() {
                                 <ArrowUpRight className="w-6 h-6" />
                             </div>
                             {project.link && (
-                              <div className="absolute -top-8 right-0 text-[9px] font-mono text-white/30 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">View Live</div>
+                              <div className="absolute -top-8 right-0 text-[9px] font-mono text-white/30 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">{project.link.startsWith('https://github.com/') ? 'View Code' : 'View Live'}</div>
                             )}
                             {/* Orbit Effect */}
                             <div className="absolute inset-0 border border-dashed border-white/20 rounded-full animate-[spin_10s_linear_infinite] group-hover:border-white/40 opacity-0 group-hover:opacity-100 transition-opacity" />

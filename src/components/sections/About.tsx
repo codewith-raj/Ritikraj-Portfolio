@@ -16,7 +16,7 @@ export function About() {
         
         <h2 className="text-xl md:text-3xl font-light leading-snug text-white/90 flex flex-col gap-6">
           <span className="text-accent font-medium text-lg md:text-xl tracking-wide font-mono border-l-2 border-accent pl-4">
-            // B.Tech Information Technology Student | Web Developer | Blockchain & AI/ML Enthusiast
+            {"// B.Tech Information Technology Student | Software Developer | Blockchain & AI/ML Enthusiast"}
           </span>
           <div className="relative p-6 bg-white/5 border border-white/10 rounded-2xl backdrop-blur-sm">
              <div className="absolute top-0 left-0 w-4 h-4 border-t border-l border-white/20 rounded-tl-lg" />

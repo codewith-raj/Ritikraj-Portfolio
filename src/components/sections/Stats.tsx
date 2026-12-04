@@ -7,13 +7,13 @@ import { cn } from "@/lib/utils";
 
 const stats = [
   { 
-    value: 9, 
+    value: 11,
     suffix: "+", 
     label: "Systems Deployed",
     description: "Delivering excellence across web & mobile platforms"
   },
   { 
-    value: 2, 
+    value: 3,
     suffix: "+", 
     label: "Cycles in Orbit", 
     description: "Professional journey in tech & operations"
