@@ -6,7 +6,7 @@ export const projects = [
     type: "Web",
     description: "Decentralized social platform with Proof-of-Stake consensus and token rewards.",
     tech: ["Blockchain", "Smart Contracts"],
-    image: "/vezzra.svg",
+    image: "/projects/vartul.webp",
     imageStyle: "logo",
     link: ""
   },
@@ -63,7 +63,7 @@ export const projects = [
     description: "A RESTful API for managing tasks with structured endpoints, authentication, and full CRUD operations for efficient task tracking.",
     tech: ["Node.js", "Express", "MongoDB", "JWT"],
     image: "/ChatGPT Image Apr 17, 2026, 04_58_34 AM.png",
-    imageStyle: "cover",
+    imageStyle: "logo",
     link: "https://task-manager-api-6omj.onrender.com/api-docs"
   },
   {
@@ -105,6 +105,7 @@ export const projects = [
     description: "Real-time audio translation browser extension for inclusive online education.",
     tech: ["React", "Chrome Ext", "GCP"],
     image: "/1631341422849.jpg",
+    imageStyle: "logo",
     link: ""
   },
   {
@@ -115,6 +116,7 @@ export const projects = [
     description: "Full-stack cab booking web application for smooth and reliable rides.",
     tech: ["Full Stack", "React", "Node"],
     image: "/ChatGPT Image Dec 28, 2025, 12_29_12 AM.png",
+    imageStyle: "logo",
     link: ""
   }
 ];
@@ -309,3 +311,95 @@ export const certifications = [
     link: "https://www.coursera.org/account/accomplishments/verify/MPHI6PJZO7YC"
   }
 ];
+
+export const achievements = [
+  {
+    id: "german",
+    label: "German utility model",
+    category: "Intellectual property",
+    title: "KAVACH",
+    subtitle: "German Utility Model",
+    role: "Co-owner",
+    status: "Utility model",
+    referenceLabel: "Utility model number",
+    reference: "20 2026 104 141",
+    description: "Co-owner of the German utility model for KAVACH, an AI-powered disaster simulation project.",
+    detail: "The project turns advisory information into interactive simulations, combining real-time mapping with AI-driven citizen agents.",
+    href: "https://drive.google.com/file/d/1CrhFjf3VMwOHzHA1yWqaYF76ImbBC_JE/view?usp=sharing",
+    linkLabel: "View certificate",
+  },
+  {
+    id: "journal",
+    label: "Journal research",
+    category: "Research",
+    title: "VarTul",
+    subtitle: "A Decentralized Social Media Platform for Secure Content Sharing and Reward Incentivization",
+    role: "Co-author",
+    status: "Submitted · Nov 2026",
+    referenceLabel: "ComSIS manuscript",
+    reference: "ComSIS-2026-1300",
+    description: "Co-author of the VarTul research manuscript submitted to the ComSIS journal in November 2026.",
+    detail: "The research explores decentralized social media, secure content sharing, and reward incentivization.",
+    href: "/resume.pdf#page=1",
+    linkLabel: "View résumé record",
+  },
+  {
+    id: "patent",
+    label: "Patent application",
+    category: "Innovation",
+    title: "VARTUL",
+    subtitle: "Watch-to-Earn Platform",
+    role: "Inventor",
+    status: "Application filed",
+    referenceLabel: "Patent application number",
+    reference: "202511103773",
+    description: "Inventor on the patent application associated with VARTUL, a full-stack Solana application.",
+    detail: "The platform includes a two-phase bot detection pipeline combining rule-based filtering with an ML classifier.",
+    href: "/resume.pdf#page=1",
+    linkLabel: "View résumé record",
+  },
+];
+
+
+export const roles = [
+  "Software Developer",
+  "Blockchain & AI/ML Enthusiast",
+  "Hackathon Enthusiast",
+  "Full Stack Developer",
+  "Open Source Contributor",
+];
+
+
+export const profile = {
+  name: "Ritik Raj",
+  title: "A Developer’s Odyssey",
+  ship: "RAJ-01 · ODYSSEY",
+  year: "2027",
+  bio: "I design and build scalable web applications and blockchain-powered products.",
+  subtitle: "// B.Tech Information Technology Student | Software Developer | Blockchain & AI/ML Enthusiast",
+  university: "Manipal University Jaipur, Rajasthan, India",
+  degree: "B.Tech Information Technology · 2023–2027",
+  focus: "Full-stack development · Blockchain engineering · Open source",
+  invitation: "Have a project in mind?",
+  contact: "I’m open to collaborations, freelance opportunities, and interesting conversations.",
+  email: "ritikrajunique111@gmail.com",
+  resume: "/resume.pdf",
+  socials: [
+    ["GitHub", "https://github.com/codewith-raj"],
+    ["LinkedIn", "https://www.linkedin.com/in/codewith-raj"],
+    ["X", "https://x.com/RitikRaj257376"],
+  ],
+} as const;
+
+export const chapters = [
+  { id: "home", name: "Beginning", room: "Launch Deck", title: profile.title },
+  { id: "about", name: "Mission", room: "Command Bridge", title: "What I build" },
+  { id: "work", name: "Projects", room: "Hangar Bay", title: "Project archive" },
+  { id: "achievements", name: "Achievements", room: "Vault", title: "Achievements" },
+  { id: "internship", name: "Internships", room: "Flight Log Deck", title: "Internships" },
+  { id: "experience", name: "Experience", room: "War Room", title: "Experience" },
+  { id: "skills", name: "Toolkit", room: "Armory", title: "Skills & credentials" },
+  { id: "contact", name: "Contact", room: "Comms Tower", title: "Get in touch" },
+] as const;
+
+export const folio = (index: number) => String(index).padStart(2, "0");

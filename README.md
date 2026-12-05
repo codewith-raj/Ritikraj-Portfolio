@@ -45,6 +45,16 @@ npm run dev
 
 Warp to **[http://localhost:3000](http://localhost:3000)**. If the universe loads, you did it right.
 
+### Portfolio content and carrier model
+
+The launch deck and all seven interior sections share the home route. Section URLs such as `/#work` and `/#contact` can be bookmarked. The Saffron Gaze opening plays once per browser session. The Classic view uses the same content and works without WebGL.
+
+Edit portfolio records in `src/data/content.ts`. Keep résumé updates at `public/resume.pdf`.
+
+The default ship is procedural. To use a GLB, place it at `public/models/odyssey.glb` and set `shipConfig.modelPath` in `src/scene/config.ts` to `"/models/odyssey.glb"`. The renderer centers the model, aligns its longest horizontal axis to the deck, and scales it to the existing camera rig. For a model with a different deck plan, align the hangar opening and chamber markers in `src/scene/camera.ts`.
+
+Run `npm run lint`, `npm run typecheck`, and `npm run build` before deploying. Vercel can use the standard Next.js preset and the repository root.
+
 ### Command palette (for mortals)
 
 | Spell            | Effect                    |

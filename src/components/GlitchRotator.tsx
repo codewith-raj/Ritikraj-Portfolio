@@ -1,18 +1,13 @@
 "use client";
 
+import { roles as PHRASES } from "@/data/content";
 import { useEffect, useState } from "react";
 
 const TRANSITION_MS = 600;
 const HOLD_MS = 2400;
 const FRAME_MS = 1000 / 60;
 const SYMBOLS = "!<>-_\\/[]{}=+*^?#01";
-const PHRASES = [
-  "Software Developer",
-  "Blockchain & AI/ML Enthusiast",
-  "Hackathon Enthusiast",
-  "Full Stack Developer",
-  "Open Source Contributor",
-];
+
 
 export function GlitchRotator() {
   const [display, setDisplay] = useState({

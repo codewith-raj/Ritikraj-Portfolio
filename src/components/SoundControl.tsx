@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AudioLines, VolumeX } from "lucide-react";
 
-// Open intervals give each location a different colour without abrupt note changes.
+
 const scores = [
   [55, 82.41, 164.81], [65.41, 98, 146.83], [55, 110, 146.83],
   [73.42, 110, 146.83],
@@ -32,6 +32,15 @@ export function SoundControl({ chapter }: { chapter: number }) {
   useEffect(() => {
     const rig = audio.current;
     if (!rig) return;
+    const cue = rig.context.createOscillator();
+    const envelope = rig.context.createGain();
+    const now = rig.context.currentTime;
+    cue.frequency.value = 270 + chapter * 25;
+    envelope.gain.setValueAtTime(.12, now);
+    envelope.gain.exponentialRampToValueAtTime(.001, now + .13);
+    cue.connect(envelope).connect(rig.master);
+    cue.onended = () => { cue.disconnect(); envelope.disconnect(); };
+    cue.start(now); cue.stop(now + .14);
     rig.voices.forEach((voice, i) => {
       voice.frequency.setTargetAtTime(scores[chapter][i], rig.context.currentTime, .45);
     });
