@@ -6,6 +6,7 @@ import { AudioLines, VolumeX } from "lucide-react";
 // Open intervals give each location a different colour without abrupt note changes.
 const scores = [
   [55, 82.41, 164.81], [65.41, 98, 146.83], [55, 110, 146.83],
+  [73.42, 110, 146.83],
   [49, 73.42, 123.47], [61.74, 92.5, 138.59], [65.41, 82.41, 130.81],
   [55, 82.41, 110],
 ];

@@ -6,13 +6,15 @@ import { ArrowDown, ArrowUp, ArrowUpRight, ChevronDown, List } from "lucide-reac
 import { ProjectArchive } from "@/components/ProjectArchive";
 import { SceneStage } from "@/components/SceneStage";
 import { SoundControl } from "@/components/SoundControl";
+import { Achievements } from "@/components/Achievements";
 import { GlitchRotator } from "@/components/GlitchRotator";
 import { ContactModal } from "@/components/ui/ContactModal";
 import { certifications, experiences, internships, skillCategories, stats } from "@/data/portfolio";
 
 const chapters = [
   { id: "home", name: "Beginning" }, { id: "about", name: "Mission" },
-  { id: "work", name: "Projects" }, { id: "internship", name: "Internships" },
+  { id: "work", name: "Projects" }, { id: "achievements", name: "Achievements" },
+  { id: "internship", name: "Internships" },
   { id: "experience", name: "Experience" }, { id: "skills", name: "Toolkit" },
   { id: "contact", name: "Contact" },
 ];
@@ -30,7 +32,7 @@ function Chapter({ index, active, title, children }: {
   const { id } = chapters[index];
   return <section className={'scene scene-' + id} id={id} tabIndex={-1} aria-labelledby={id + '-title'} data-active={active}>
     <div className="log">
-      <p className="micro log-number">Log {number(index)} / 06</p>
+      <p className="micro log-number">Log {number(index)} / {number(chapters.length - 1)}</p>
       <h2 id={id + '-title'}>{title}</h2>
       {children}
     </div>
@@ -136,7 +138,7 @@ export default function Home() {
       <section id="home" tabIndex={-1} className="scene scene-home" data-active={active === 0} aria-labelledby="intro-title">
         <div className="opening">
           <h1 id="intro-title"><span className="opening-year">2027</span><span className="opening-name">A developer’s odyssey</span></h1>
-          <p className="hero-identity"><strong>Ritik Raj</strong><GlitchRotator/></p>
+          <p className="hero-identity"><strong className="blood-name"><span>Ritik Raj</span><i aria-hidden="true"/><i aria-hidden="true"/></strong><GlitchRotator/></p>
           <a className="console-button start" href="#about">Begin the journey <ArrowDown size={14}/></a>
         </div>
       </section>
@@ -151,9 +153,10 @@ export default function Home() {
         </details>
       </Chapter>
       <Chapter index={2} active={active === 2} title="Project archive"><ProjectArchive/></Chapter>
-      <Chapter index={3} active={active === 3} title="Internships"><RoleList records={internships}/></Chapter>
-      <Chapter index={4} active={active === 4} title="Experience"><RoleList records={experiences}/></Chapter>
-      <Chapter index={5} active={active === 5} title="Skills & credentials">
+      <Chapter index={3} active={active === 3} title="Achievements"><Achievements/></Chapter>
+      <Chapter index={4} active={active === 4} title="Internships"><RoleList records={internships}/></Chapter>
+      <Chapter index={5} active={active === 5} title="Experience"><RoleList records={experiences}/></Chapter>
+      <Chapter index={6} active={active === 6} title="Skills & credentials">
         <div className="skill-list">{skillCategories.map(group => <div key={group.title}><h3>{group.title}</h3><p>{group.skills.join(" · ")}</p></div>)}</div>
         <div id="certifications" className="credentials">
           <h3>Certifications <span>{certifications.length}</span></h3>
@@ -164,7 +167,7 @@ export default function Home() {
           </details>)}</div>
         </div>
       </Chapter>
-      <Chapter index={6} active={active === 6} title="Get in touch">
+      <Chapter index={7} active={active === 7} title="Get in touch">
         <p className="lead">Have a project in mind?</p>
         <p>I’m open to collaborations, freelance opportunities, and interesting conversations.</p>
         <a className="email" href={'mailto:' + email}>{email}</a>
@@ -174,8 +177,8 @@ export default function Home() {
       </Chapter>
     </main>
     <footer className="flight-footer" onClick={followChapter}><small>© 2027 Ritik Raj. All rights reserved.</small>
-      <a className="next-scene" href={'#' + next.id} aria-label={'Go to ' + next.name} title={next.name}><span className="next-label">{active === 6 ? "Back to beginning" : next.name}</span>
-        {active === 6 ? <ArrowUp size={18}/> : <ArrowDown size={18}/>}
+      <a className="next-scene" href={'#' + next.id} aria-label={'Go to ' + next.name} title={next.name}><span className="next-label">{active === chapters.length - 1 ? "Back to beginning" : next.name}</span>
+        {active === chapters.length - 1 ? <ArrowUp size={18}/> : <ArrowDown size={18}/>}
       </a>
       <div><a href={'mailto:' + email}>Email</a>{socials.slice(0,2).map(([label,href]) =>
         <a key={label} href={href} target="_blank" rel="noreferrer">{label}</a>)}</div>
